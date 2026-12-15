@@ -1,79 +1,90 @@
 # Smart Automotive Control System
-### Embedded Vehicle Simulation Platform
+
+An STM32-based embedded vehicle simulation project developed using Embedded C. This project demonstrates Bluetooth-based vehicle control, PWM motor driving, sensor monitoring, automatic headlights, turn indicators, and LCD status display.
 
 ## Project Overview
-The Smart Automotive Control System is an STM32-based embedded project developed to simulate automotive control functionalities. The system integrates Bluetooth communication, motor control and sensor interfacing to demonstrate intelligent vehicle operations using Embedded C programming.
 
-## Features
-- Wireless vehicle control using Bluetooth.
-- Forward, backward, left, right and stop operations.
-- DC motor control using L298N motor driver.
-- PWM-based motor speed control using STM32 TIM2.
-- Motion detection using ADXL345 accelerometer.
-- Automatic headlight control using LDR sensor.
-- Indicator and motion-based safety alert functionalities.
-- LCD display for system information.
+The Smart Automotive Control System simulates basic vehicle functions using an STM32F446RE Nucleo-64 development board. Commands are sent wirelessly from a mobile device through an HC-06 Bluetooth module. The STM32 processes the commands and controls the motors and indicators while monitoring sensor inputs.
 
 ## Hardware Components
-- STM32F446RE Microcontroller
-- L298N Motor Driver
-- HC-06 Bluetooth Module
-- ADXL345 Accelerometer
-- LDR Sensor
-- 20x4 LCD Display
-- DC Motors
+
+- STM32F446RE Nucleo-64
+- ADXL345 3-axis accelerometer
+- HC-06 Bluetooth module
+- L298N motor driver
+- DC motors
+- LDR sensor
+- 20x4 LCD with PCF8574 I2C backpack
+- LEDs for headlights and turn indicators
 
 ## Software and Technologies
+
 - Embedded C
-- STM32CubeIDE
-- Bare-Metal Programming
+- STM32 register-level programming
 - GPIO
-- UART Communication
-- SPI Communication
+- UART
+- SPI
+- I2C
 - ADC
-- PWM
-- STM32 Timers
+- Timer-based PWM
+- SysTick
 
-## System Architecture
+## Main Features
 
-The STM32 microcontroller acts as the central controller and interfaces with different peripherals.
+- Bluetooth-based vehicle ON/OFF control
+- Forward, backward, left, right and stop commands
+- DC motor speed control using PWM
+- Automatic headlights based on ambient light
+- Accelerometer-based motion monitoring
+- Left and right turn indicators
+- 20x4 LCD status display
+- Motion-warning response with reduced motor speed
 
-- **Bluetooth (HC-06):** Receives wireless commands from a mobile application through UART.
-- **Motor Driver (L298N):** Controls the direction of DC motors.
-- **PWM (TIM2):** Controls motor speed.
-- **ADXL345:** Detects vehicle motion and acceleration through SPI communication.
-- **LDR:** Monitors ambient light conditions for automatic headlight control.
-- **LCD:** Displays system information.
+## Communication Interfaces
+
+| Interface | Peripheral | Purpose |
+|---|---|---|
+| UART2 | HC-06 | Bluetooth commands |
+| SPI1 | ADXL345 | Acceleration data |
+| I2C1 | PCF8574 LCD | Display information |
+| ADC1 | LDR | Ambient light measurement |
+| TIM2 PWM | L298N | Motor speed control |
+| GPIO | LEDs and motor driver | Direction and indicator control |
 
 ## Working Principle
 
-1. The user sends vehicle movement commands through a mobile application.
-2. The HC-06 Bluetooth module receives commands and transfers them to the STM32 through UART.
-3. The STM32 processes the commands and controls the motors using the L298N driver.
-4. PWM signals regulate the motor speed.
-5. The ADXL345 accelerometer monitors vehicle movement and detects sudden motion.
-6. The LDR sensor monitors surrounding light conditions and supports automatic headlight operation.
-7. The LCD displays relevant system information.
+1. The mobile device sends commands through Bluetooth.
+2. The STM32 receives commands through UART.
+3. The controller operates the motors through the L298N motor driver.
+4. The LDR measures ambient light to control the headlights.
+5. The ADXL345 provides acceleration readings through SPI.
+6. The indicators and LCD are updated periodically.
+7. The LCD displays vehicle status and sensor information.
 
-## Applications
-- Automotive embedded systems.
-- Vehicle control simulation.
-- Sensor-based vehicle monitoring.
-- Embedded firmware development.
+## Repository Structure
 
-## Future Enhancements
-- CAN communication integration.
-- RTOS-based task management.
-- Advanced automotive safety features.
+```text
+Smart-Automotive-Control-System/
+├── README.md
+├── Core/
+│   ├── Inc/
+│   │   └── header.h
+│   └── Src/
+│       ├── main.c
+│       └── header.c
+├── Images/
+└── Documentation/
+```
 
-## Project Information
+## Future Improvements
 
-**Project Name:** Smart Automotive Control System  
-**Domain:** Embedded Systems  
-**Controller:** STM32F446RE  
-**Programming Language:** Embedded C  
-**Development Environment:** STM32CubeIDE
+- CAN communication
+- Improved sensor calibration
+- Fault detection and diagnostics
+- Dedicated mobile application
 
 ## Author
-**Rithika C**
 
+**Rithika C**  
+Embedded Systems | Firmware Development  
+BE – Electrical and Electronics Engineering
